@@ -17,7 +17,8 @@ struct ClientRobloxSourcemapConfiguration
 {
     /// Whether Rojo sourcemap-related features are enabled
     bool enabled = true;
-    /// Whether we should autogenerate the Rojo sourcemap by calling `rojo sourcemap`
+    /// Whether the editor client autogenerates a sourcemap. The server does not call `rojo sourcemap`
+    /// (the VS Code extension does). When Studio plugin info is applied, the server writes the sourcemap file.
     bool autogenerate = true;
     /// The project file to generate a sourcemap for
     std::string rojoProjectFile = "default.project.json";

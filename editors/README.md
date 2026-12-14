@@ -131,18 +131,22 @@ extracted symbol.
 
 ## Optional: Rojo Sourcemap Generation
 
-The Language Server automatically listens for any changes to a `sourcemap.json` file present in the opened workspace root.
+The language server reads a `sourcemap.json` file in the opened workspace root and reloads it when the file changes.
+It does not run `rojo sourcemap`. Enabling `luau-lsp.sourcemap.autogenerate` does not start a watcher inside `luau-lsp lsp`:
 
-It is optional to implement automatic generation of this sourcemap for your language client. It is as simple as running
-the following command:
+- The VS Code extension spawns `rojo sourcemap` when that setting is enabled.
+- When the Studio companion plugin sends a DataModel update and that setting is enabled, the server writes the hydrated tree back to the sourcemap file. That update is separate from a Rojo project sourcemap.
+
+For any other editor, run the watcher yourself:
 
 ```sh
 $ rojo sourcemap --include-non-scripts --watch default.project.json --output sourcemap.json
 ```
 
-You may wish to make the `default.project.json` file configurable, as well as whether `--include-non-scripts` is enabled.
+A language client may start this process for the user. The project file and `--include-non-scripts` are worth making configurable.
 
-The Language Server will operate without a sourcemap available, but will not resolve DataModel instances for intellisense.
+The language server still runs without a sourcemap, but will not resolve DataModel instances for intellisense.
+Reloading when the file changes requires the client to support dynamic registration of `workspace/didChangeWatchedFiles`.
 
 ## Optional: Roblox Studio plugin
 

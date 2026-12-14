@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Documented that the language server does not run `rojo sourcemap`. The VS Code extension starts that watcher, the Studio plugin can write DataModel info into the sourcemap, and other editors should run `rojo sourcemap --watch` ([#1374](https://github.com/JohnnyMorganz/luau-lsp/issues/1374))
+
 ## [1.71.0] - 2026-12-13
 
 ### Added
